@@ -89,7 +89,7 @@ plugin use query
 # plugin use polars
 # plugin use highlight
 # plugin use image
-load-env (open ~/.env | parse "{key}={value}" | transpose -rd)
+load-env (open ~/.env)
 
 # Carapace external completer
 $env.CARAPACE_BRIDGES = 'zsh,fish,bash,inshellisense'
