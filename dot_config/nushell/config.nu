@@ -20,7 +20,9 @@ alias l = ls -a
 alias ils = timg --grid=3x1 --upscale=i --center --title -bgray -Bdarkgray
 alias printit = lp -d Samsung_SCX-3400_Series
 alias runhs = runhaskell --ghc-arg="-package containers" --ghc-arg="-package bytestring"
-alias yay = paru
+# Run package managers at lowest CPU and disk priority (nice = CPU, ionice -c 3 = idle disk class)
+alias paru = ^nice -n 19 ionice -c 3 /usr/bin/paru
+alias pacman = ^nice -n 19 ionice -c 3 /usr/bin/pacman
 def td [] {
     nvim $"/home/lyka/d/d/(date now | format date "%Y-%m-%d").md"
 }
@@ -98,7 +100,11 @@ let carapace_completer = {|place|
     let spans = $place.command
     let expanded_alias = (scope aliases | where name == $spans.0 | get -o 0.expansion)
     let spans = if $expanded_alias != null {
-        $spans | skip 1 | prepend ($expanded_alias | split row ' ' | take 1)
+        # Alias may wrap the real binary (e.g. "^nice -n 19 ionice -c 3 /usr/bin/paru"):
+        # take the first absolute-path word, else the first word; keep only the name.
+        let words = ($expanded_alias | split row ' ')
+        let real = ($words | where {|t| $t starts-with '/' } | append $words.0 | first | path basename)
+        $spans | skip 1 | prepend $real
     } else {
         $spans
     }
