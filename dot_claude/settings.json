@@ -14,7 +14,7 @@
       "~/.config/nvim/"
     ]
   },
-  "model": "haiku",
+  "model": "opus",
   "hooks": {
     "Notification": [
       {
